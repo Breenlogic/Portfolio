@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Design — a Material 3 system on MUI 7 | Billea Breen</title>
+<meta name="description" content="Case study: One Design, a Material 3 design system on MUI 7 with Figma JSON as the authoritative token source and WCAG 2.1 AA semantic tokens, built to stop one-off components and silent design/code drift from multiplying.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="bar">
+    <a class="logo" href="index.html">Billea Breen</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="toolchain.html">Case study</a>
+      <a href="my-work.html">Past work</a>
+      <a href="https://medium.com/@billeabreen" target="_blank" rel="noopener">Writing</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="case">
+  <section class="case-hero">
+    <div class="wrap">
+      <p class="eyebrow">Case study</p>
+      <h1>One Design</h1>
+      <p class="lede">A Material&nbsp;3 design system on MUI&nbsp;7, with Figma JSON as the authoritative token source and WCAG&nbsp;2.1&nbsp;AA semantic tokens — built so that one-off components and silent design/code drift stop multiplying across a global product.</p>
+    </div>
+  </section>
+
+  <div class="wrap case-body">
+
+    <section>
+      <h2>The business problem</h2>
+      <p>Without a system that teams actually reach for, every product rebuilds the same things. A button, a dialog, a form field get re-made per squad, each slightly different, each carrying its own bugs and its own accessibility gaps. The cost isn't abstract: it shows up as duplicate components, design-QA tickets that never fully clear, contrast failures that slip to production, and a slow divergence between what Figma says and what the code does.</p>
+      <p>Tokens made it worse before they made it better. When color, type, and spacing live in more than one place — a Figma library here, hard-coded values in the MUI theme there, a Markdown doc somewhere else — they drift, and nobody can say which one is right. The team needed a single answer to "what is the real value of this token," enforced, not just documented.</p>
+      <p class="metric">[METRIC: one-off components / duplicate components before the system; reduction after]</p>
+      <p class="metric">[METRIC: design-QA tickets attributable to drift, before vs after]</p>
+    </section>
+
+    <section>
+      <h2>The constraint</h2>
+      <p>The system had to sit on MUI&nbsp;7 — a real, versioned component library with its own opinions, not a greenfield. Material&nbsp;3 was the target language, which meant mapping M3's tonal and semantic model onto MUI's theme without fighting either. The team is distributed across time zones, so the system had to be self-explanatory enough that a designer or engineer could adopt it correctly without a walkthrough. And accessibility wasn't optional: WCAG&nbsp;2.1&nbsp;AA was a hard requirement the tokens themselves had to satisfy, not a check performed after the fact.</p>
+    </section>
+
+    <section>
+      <h2>The decision and the tradeoff</h2>
+      <p class="pull">Figma JSON is the authoritative token source.</p>
+      <p>There is exactly one place a token's true value lives: the Figma JSON. Everything downstream — the MUI theme, the component styles, the documentation — derives from it rather than restating it. This is the same philosophy that governs the Figma&nbsp;↔&nbsp;code toolchain, where Figma holds the truth for whole files; here it holds the truth for the tokens underneath them. One principle, applied at two scales.</p>
+      <p>Semantic tokens, not raw values, carry that truth. A component asks for <em>surface</em> or <em>on-surface</em>, never a hex code, so a palette change propagates through meaning instead of search-and-replace. That is also where accessibility is enforced: contrast is a property of a semantic pair, so once the pairs pass WCAG&nbsp;2.1&nbsp;AA, every component built on them inherits that compliance.</p>
+      <p>The tradeoff is real and I took it deliberately: a semantic layer is indirection, and indirection has a learning cost. An engineer who just wants "the blue" has to learn which semantic role they actually mean. The system only holds if the authoritative path is also the convenient one — so the token names map to intent clearly enough that reaching for a raw value feels like the harder choice, not the easier one.</p>
+      <p class="interactive-note">Explore the live system: <a href="#" rel="noopener">interactive style guide</a>. <span class="muted">[NEEDS URL: the live style guide link]</span></p>
+      <p class="metric">[METRIC: tokens under the semantic layer; palettes/themes derived from the one source]</p>
+    </section>
+
+    <section>
+      <h2>Outcome</h2>
+      <p>The measurable results go here. Every number below is a placeholder until I pull the real figures — I won't ship an invented metric.</p>
+      <ul class="metric-list">
+        <li class="metric">[METRIC: components in the system; adoption rate across products/teams]</li>
+        <li class="metric">[METRIC: token conflicts resolved]</li>
+        <li class="metric">[METRIC: WCAG 2.1 AA contrast failures fixed]</li>
+        <li class="metric">[METRIC: reduction in one-off components or design-QA tickets]</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Collaboration and credit</h2>
+      <p>This was a system for other people to build on, so credit matters. Engineers owned the MUI&nbsp;7 implementation and the theme plumbing that consumes the tokens; product teams were the adopters whose real screens tested whether the system held up under pressure. What was mine: the decision that Figma JSON is authoritative, the semantic token model that made accessibility a property of the system rather than a per-screen audit, and the mapping of Material&nbsp;3 onto MUI&nbsp;7 without forking either.</p>
+      <p class="metric">[METRIC: teams/roles involved; your scope vs the team's, stated plainly]</p>
+    </section>
+
+    <section>
+      <h2>What broke</h2>
+      <p>Material&nbsp;3's tonal palette does not hand you AA contrast for free. The tonal steps are evenly spaced by design, but perceived contrast is not even across hues, so several semantic pairs that looked fine in the palette failed when measured — on-surface text over tinted containers was the repeat offender. Fixing it meant breaking the clean "just use the next tonal step" rule in specific places and pinning those pairs to values that pass, then documenting why they deviate so no one "corrects" them back later. The honest lesson: a tonal system gives you consistency, not compliance, and treating the two as the same thing is how contrast bugs ship.</p>
+    </section>
+
+    <p class="back"><a href="index.html">← Back to home</a></p>
+
+  </div>
+</main>
+</body>
+</html>

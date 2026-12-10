@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Glean design-system agent | Billea Breen</title>
+<meta name="description" content="Case study: a Glean agent that answers design-system questions on demand for a global UX team, grounded in the system's own authoritative sources, so designers get unblocked without a meeting and the system owners get their time back.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="bar">
+    <a class="logo" href="index.html">Billea Breen</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="toolchain.html">Case study</a>
+      <a href="my-work.html">Past work</a>
+      <a href="https://medium.com/@billeabreen" target="_blank" rel="noopener">Writing</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="case">
+  <section class="case-hero">
+    <div class="wrap">
+      <p class="eyebrow">Case study</p>
+      <h1>The Glean design-system agent</h1>
+      <p class="lede">An agent that answers design-system questions on demand for a global UX team — grounded in the system's own authoritative sources — so designers get unblocked without a meeting and the people who own the system get their time back.</p>
+    </div>
+  </section>
+
+  <div class="wrap case-body">
+
+    <section>
+      <h2>The business problem</h2>
+      <p>A design system is only as useful as the answers people can get from it, and at a global scale the bottleneck isn't the system — it's the small number of people who hold its knowledge. "Which token do I use here?" "Is there a component for this already?" "What's the accessible pattern for this control?" Every one of those questions is cheap to ask and expensive to route: it interrupts a system owner, or it waits, or the designer guesses and ships something off-pattern.</p>
+      <p>Multiply that across a global team and the cost is two-sided. The UX team loses time blocked on answers that exist but aren't reachable; the design-system team loses time being a human lookup service instead of building the system. New designers feel it worst — onboarding is mostly learning who to ask.</p>
+      <p class="metric">[METRIC: size of the UX team served]</p>
+      <p class="metric">[METRIC: questions the agent answered / deflected from you or the system team]</p>
+    </section>
+
+    <section>
+      <h2>The constraint</h2>
+      <p>The team spans time zones, so the answer source had to be available with no one awake to give it — a live person in the loop defeats the point. Answers had to be <em>correct</em> and traceable, not plausible: a confidently wrong answer about an accessible pattern is worse than no answer, because it ships. That meant the agent could only speak from the design system's own authoritative sources — the documentation, the token definitions, the component references — and had to be built on Glean, the tool the organization already used for internal knowledge, rather than a new surface nobody would adopt.</p>
+    </section>
+
+    <section>
+      <h2>The decision and the tradeoff</h2>
+      <p class="pull">The agent answers only from the sources of truth — or it says it doesn't know.</p>
+      <p>The agent is grounded in the design system's authoritative material and pointed back at it: an answer comes with where it came from, so a designer can verify instead of trust. This is the same governance instinct that runs through the other projects — one authoritative source, everything downstream derives from it. An agent that invents a reasonable-sounding token is doing the same damage as a mock that becomes a false source of truth.</p>
+      <p>The tradeoff I accepted: the agent deflects questions, it does not replace judgment. Scoping it to grounded answers means it will decline the ambiguous, context-heavy questions a human should handle — and that's correct. The failure mode to avoid wasn't "the agent couldn't answer," it was "the agent answered when it shouldn't have." So the design favors a narrow, cited, honest "here's the source" over a broad, confident, occasionally-wrong assistant.</p>
+      <p>What it deliberately does not do: make design decisions, approve exceptions, or speak for anything that isn't written down in the system. Those stay with people, and the agent routes to them rather than guessing.</p>
+      <p class="metric">[METRIC: coverage — share of incoming questions the agent can answer from sources]</p>
+    </section>
+
+    <section>
+      <h2>Outcome</h2>
+      <p>The measurable results go here. Every number below is a placeholder until I pull the real figures — I won't ship an invented metric.</p>
+      <ul class="metric-list">
+        <li class="metric">[METRIC: queries answered over the period]</li>
+        <li class="metric">[METRIC: questions deflected from you or the design-system team]</li>
+        <li class="metric">[METRIC: onboarding time for a new designer, before vs after]</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Collaboration and credit</h2>
+      <p>This was organizational, not a feature, so it lived across teams. The design-system owners were the source of the authoritative material the agent speaks from and the people whose time it was built to protect; the global UX team were the users whose real questions shaped what the agent needed to cover. What was mine: the decision to ground the agent strictly in sources of truth and have it cite them, the scoping of what it should decline, and the framing of success as deflection-with-traceability rather than raw answer volume.</p>
+      <p class="metric">[METRIC: teams/roles involved; your scope vs the team's, stated plainly]</p>
+    </section>
+
+    <section>
+      <h2>What broke</h2>
+      <p>Grounding is only as good as the sources, and the sources go stale. Early on the agent gave answers that were technically correct against documentation that was itself out of date — the system had moved and the docs hadn't. That's a quieter failure than a hallucination and a more dangerous one, because the citation makes it look trustworthy. The fix wasn't in the agent; it was upstream, treating the agent's wrong-but-cited answers as a signal that a source needed updating. The honest lesson: an agent on top of a knowledge base doesn't just answer questions, it audits the knowledge base in public, and you have to be ready for what it surfaces.</p>
+    </section>
+
+    <p class="back"><a href="index.html">← Back to home</a></p>
+
+  </div>
+</main>
+</body>
+</html>
