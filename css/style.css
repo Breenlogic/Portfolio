@@ -81,6 +81,8 @@ a.card:hover { box-shadow: 0 10px 26px rgba(0,0,0,.12); transform: translateY(-2
 .case-body p { max-width: 68ch; }
 .pull { font-family: var(--heading-font); font-weight: 600; font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.2; color: var(--dark); margin: .2em 0 .6em; }
 .metric-list { list-style: none; padding: 0; margin: 0; max-width: 68ch; }
+.interactive-note { max-width: 68ch; }
+.interactive-note a { color: var(--link); font-weight: 600; }
 .back { padding-top: 30px; font-weight: 700; }
 
 /* ---- Past work page ---- */
