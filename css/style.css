@@ -3,13 +3,13 @@
   --bg: #FFF9F3;          /* warm off-white page background */
   --sage: #BFECF2;        /* pastel cyan — hero band (dark text) */
   --sand: #FBE3CE;        /* pastel peach — section bands (dark text) */
-  --dark: #400B2D;        /* deep plum — text + dark section background */
+  --dark: #111111;        /* black — text + dark section background */
   --link: #0BC4D9;        /* cyan — links on dark backgrounds */
   --cyan: #0BC4D9;        /* bright accent (fills/borders, not small text) */
   --amber: #F2A30F;       /* warm accent */
   --orange: #F27127;      /* warm accent */
   --red: #D92414;         /* action accent / CTA / highlights */
-  --plum: #400B2D;        /* deep plum anchor */
+  --plum: #111111;        /* black anchor */
   --heading-font: 'Jost', system-ui, sans-serif;
   --body-font: 'Jost', system-ui, sans-serif;
   --max: 1000px;          /* content width */
