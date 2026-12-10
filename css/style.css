@@ -46,11 +46,12 @@ a { color: inherit; }
 .hero .lede { color: var(--dark); }
 .hero .availability { font-weight: 700; margin-top: 1.6em; font-size: 1rem; }
 
-.work { background: var(--sand); padding: 50px 0 70px; }
+.work { background: var(--bg); padding: 50px 0 70px; }
 .work h2, .selected h2, .tools h2 { font-size: 2rem; margin-top: 0; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-.card { display: flex; flex-direction: column; background: var(--bg); border: 1px solid rgba(33,46,33,.18); border-radius: 10px; padding: 24px; text-decoration: none; color: var(--dark); transition: box-shadow .15s, transform .15s; }
-a.card:hover { box-shadow: 0 8px 24px rgba(33,46,33,.14); transform: translateY(-2px); }
+.card { display: flex; flex-direction: column; background: var(--bg); border: 1px solid rgba(0,0,0,.10); border-top: 4px solid var(--blue); border-radius: 10px; padding: 24px; text-decoration: none; color: var(--dark); box-shadow: 0 2px 12px rgba(0,0,0,.06); transition: box-shadow .15s, transform .15s; }
+a.card { border-top-color: var(--purple); }
+a.card:hover { box-shadow: 0 10px 26px rgba(0,0,0,.12); transform: translateY(-2px); }
 .card-tag { font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; color: var(--gray); }
 .card h3 { margin: .3em 0 .5em; font-size: 1.4rem; }
 .card-problem { font-size: 1rem; line-height: 1.5; margin: 0 0 14px; }
@@ -59,11 +60,11 @@ a.card:hover { box-shadow: 0 8px 24px rgba(33,46,33,.14); transform: translateY(
 .card-cta--muted { font-weight: 400; font-style: italic; opacity: .6; color: var(--dark); }
 .card--draft { opacity: .95; }
 
-.selected { background: var(--bg); padding: 46px 0; }
+.selected { background: var(--bg); padding: 46px 0; border-top: 1px solid rgba(0,0,0,.08); }
 .selected-item { font-size: 1.05rem; max-width: 70ch; }
-.tools { background: var(--green); padding: 46px 0; }
+.tools { background: var(--bg); padding: 46px 0; border-top: 1px solid rgba(0,0,0,.08); }
 .tool-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 12px; }
-.tool-list li { background: var(--bg); border: 1px solid rgba(33,46,33,.2); border-radius: 999px; padding: 10px 22px; font-size: 1.05rem; }
+.tool-list li { background: rgba(179,218,255,.40); border: 1px solid rgba(0,0,0,.08); border-radius: 999px; padding: 10px 22px; font-size: 1.05rem; }
 
 .dark { background: var(--dark); color: var(--bg); padding: 50px 0 70px; }
 .dark h2 { color: var(--bg); }
