@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Figma ↔ code toolchain | Billea Breen</title>
+<meta name="description" content="Case study: a Claude toolchain that turns AI-generated screenshots and HTML into real Figma files, reconciles them against One Design, and keeps Figma and the git repo in sync both ways.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700&family=Sansita:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="bar">
+    <a class="logo" href="index.html">Billea Breen</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="toolchain.html" aria-current="page">Case study</a>
+      <a href="https://medium.com/@billeabreen" target="_blank" rel="noopener">Writing</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="case">
+  <section class="case-hero">
+    <div class="wrap">
+      <p class="eyebrow">Lead case study</p>
+      <h1>The Figma&nbsp;↔&nbsp;code toolchain</h1>
+      <p class="lede">An intake path for AI-generated design work: a screenshot or HTML page comes in, becomes a real Figma file reconciled against One Design, and then stays in sync with the git repo both ways.</p>
+    </div>
+  </section>
+
+  <div class="wrap case-body">
+
+    <section>
+      <h2>The business problem</h2>
+      <p>Product leads are already using AI tools to mock up what they want. That happens whether design likes it or not, and at most companies it arrives as a pile of off-system screenshots that UX either rebuilds from scratch or argues about. Two costs follow from that, and both are design-leadership problems rather than designer-productivity ones.</p>
+      <p><strong>Governance of AI-generated work.</strong> Without an intake path, AI-generated mocks either get rebuilt by UX — duplicated effort on work that already exists — or ship off-system, so the product drifts out of the design system one screen at a time.</p>
+      <p><strong>Async handoff across time zones.</strong> A global UX team can't hold a meeting to walk through intent. Mocks sat waiting for an overlap window before anyone could pick them up and translate them into system.</p>
+      <p class="metric">[METRIC: product-lead mocks taken in and brought on-system — count, and what used to happen to them instead]</p>
+      <p class="metric">[METRIC: handoff latency across time zones — hours/days from mock to on-system Figma, before vs after; meetings or overlap calls eliminated]</p>
+    </section>
+
+    <section>
+      <h2>The constraint</h2>
+      <p>One Design is a Material&nbsp;3 system on MUI&nbsp;7, with Figma JSON as the authoritative token source. Anything the toolchain produced had to land inside that system, not beside it. The team is distributed across time zones, so the handoff had to work with no shared working hours — nothing could depend on a live call. And the system already treated Figma as its source of truth, which set the rule the whole toolchain would rest on.</p>
+    </section>
+
+    <section>
+      <h2>The decision and the tradeoff</h2>
+      <p class="pull">Figma always holds the truth.</p>
+      <p>An AI-generated mock is a <em>proposal</em>, not a source of truth. It enters the system, gets reconciled against One Design, and from that point Figma is authoritative. This is the same principle as Figma JSON being the authoritative token source in One Design — one philosophy applied consistently across both projects, which is what makes it read as systems thinking rather than two clever tools.</p>
+      <p>The tradeoff is real, and I accepted it on purpose: an engineer who fixes something directly in the HTML can have that change overwritten by the Figma source. So the system has to make the Figma path easy enough that nobody is tempted to route around it — the governance rule only holds if the convenient path and the canonical path are the same path.</p>
+      <p>The toolchain is three skills plus an MCP integration, told as one arc: AI-assisted screen generation → skills that build a Figma file from HTML or a screenshot → a sync skill that makes the Figma&nbsp;↔&nbsp;repo relationship bidirectional and durable. The sync skill deliberately does <em>not</em> try to round-trip everything; some things a screenshot simply can't tell you, and pretending otherwise would put wrong intent into the canonical file.</p>
+      <p class="metric">[METRIC: time from Figma change to updated code, before vs after]</p>
+      <p class="metric">[METRIC: pages/components under sync; how often sync runs]</p>
+    </section>
+
+    <section>
+      <h2>Outcome</h2>
+      <p>The measurable results go here. Every number below is a placeholder until I pull the real figures — I won't ship an invented metric.</p>
+      <ul class="metric-list">
+        <li class="metric">[METRIC: screenshot/HTML → usable Figma file, before vs after]</li>
+        <li class="metric">[METRIC: drift incidents or design-QA tickets, before vs after]</li>
+        <li class="metric">[METRIC: who else uses the skills — designers, engineers, product leads, and how many]</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Collaboration and credit</h2>
+      <p>This sat between design, engineering, and product. Engineers owned the repo side and the MUI&nbsp;7 implementation; product leads were the ones generating the mocks the toolchain was built to absorb; the global UX team were the downstream users who picked work up already in-system. What was mine: the governance decision that Figma holds the truth, the skills that build and reconcile the Figma files, and the sync design — including the choice of what not to round-trip.</p>
+      <p class="metric">[METRIC: teams/roles involved; your scope vs the team's, stated plainly]</p>
+    </section>
+
+    <section>
+      <h2>What broke</h2>
+      <p>Fidelity has limits, and the honest ones are about intent, not pixels. A screenshot can show what a layout looks like but not why a lead chose it — which spacing is deliberate and which is an accident of the generator, which element is load-bearing and which is filler. The toolchain reconciles structure against One Design well; it cannot infer intent it was never given. So the sync skill is scoped to what it can know for certain and leaves the rest to a human review step, rather than guessing and writing a confident wrong answer into the canonical file.</p>
+    </section>
+
+    <p class="back"><a href="index.html">← Back to home</a></p>
+
+  </div>
+</main>
+</body>
+</html>
