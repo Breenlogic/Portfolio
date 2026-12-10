@@ -76,6 +76,18 @@ a.card:hover { box-shadow: 0 8px 24px rgba(33,46,33,.14); transform: translateY(
 .metric-list { list-style: none; padding: 0; margin: 0; max-width: 68ch; }
 .back { padding-top: 30px; font-weight: 700; }
 
+/* ---- Past work page ---- */
+.worklist { display: flex; flex-direction: column; gap: 36px; margin-top: 20px; }
+.work-entry { display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: start; }
+.work-entry img { width: 100%; border-radius: 8px; border: 1px solid rgba(33,46,33,.15); }
+.work-entry h3 { margin-top: 0; }
+.work-entry p { max-width: 62ch; }
+.school-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 18px; }
+.school-card { background: var(--sand); border-radius: 10px; padding: 20px 22px; }
+.school-card h3 { margin-top: 0; font-size: 1.25rem; }
+.school-card p { margin-bottom: 0; font-size: .98rem; }
+@media (max-width: 600px) { .work-entry { grid-template-columns: 1fr; } .work-entry img { max-width: 240px; } }
+
 /* ---- My Work page ---- */
 .project-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 32px 0 0; padding: 0; list-style: none; }
 .project-nav a { display: inline-block; padding: 6px 14px; border: 1px solid var(--dark); border-radius: 999px; text-decoration: none; font-size: 15px; }
