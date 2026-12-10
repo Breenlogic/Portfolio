@@ -1,0 +1,65 @@
+/* ---- Colors & fonts: change these to restyle the whole site ---- */
+:root {
+  --bg: #f4f3e8;          /* page background (cream) */
+  --sage: #aec0ab;        /* hero background */
+  --sand: #e6dcc8;        /* "My Work" section background */
+  --dark: #212e21;        /* text color + dark section background */
+  --link: #e4f26b;        /* link color on dark backgrounds */
+  --heading-font: 'Sansita', Georgia, serif;
+  --body-font: 'Nunito Sans', Helvetica, Arial, sans-serif;
+  --max: 1000px;          /* content width */
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--dark); font: 18px/1.6 var(--body-font); }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3, h4 { font-family: var(--heading-font); line-height: 1.15; margin: 1.2em 0 .5em; }
+h1 { font-size: clamp(2.4rem, 5vw, 3.9rem); }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.5rem; }
+a { color: inherit; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+/* ---- Header / nav ---- */
+.site-header { position: sticky; top: 0; z-index: 10; background: var(--bg); box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+.site-header .bar { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; padding: 14px 28px; }
+.logo { font-family: var(--heading-font); font-size: 1.4rem; font-weight: 700; text-decoration: none; }
+.site-header nav a { margin-left: 20px; text-decoration: none; }
+.site-header nav a:first-child { margin-left: 0; }
+.site-header nav a:hover, .site-header nav a[aria-current] { text-decoration: underline; }
+
+/* ---- Home page ---- */
+.hero { background: var(--sage); color: var(--bg); text-align: center; padding: 140px 24px; }
+.hero h2 { font-size: 2.2rem; margin: 0 0 1em; }
+.hero p { font-family: var(--heading-font); font-size: 1.6rem; line-height: 1.25; max-width: 420px; margin: 0 auto; }
+.work { background: var(--sand); padding: 40px 0 60px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 40px; }
+.tile { display: flex; align-items: center; gap: 16px; text-decoration: none; font-size: 1.4rem; }
+.tile img { width: 60%; aspect-ratio: 300 / 330; object-fit: cover; }
+.tile:hover span { text-decoration: underline; }
+.dark { background: var(--dark); color: var(--bg); padding: 30px 0 60px; }
+.dark a { color: var(--link); }
+.dark hr { border: 0; border-top: 1px solid var(--bg); }
+.about { display: grid; grid-template-columns: 200px 1fr; gap: 12px; font-size: 16px; }
+.about p { margin-top: 0; }
+@media (max-width: 640px) { .about { grid-template-columns: 1fr; } .hero { padding: 80px 24px; } }
+footer { text-align: center; padding-top: 40px; }
+footer a { margin: 0 6px; }
+
+/* ---- My Work page ---- */
+.project-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 32px 0 0; padding: 0; list-style: none; }
+.project-nav a { display: inline-block; padding: 6px 14px; border: 1px solid var(--dark); border-radius: 999px; text-decoration: none; font-size: 15px; }
+.project-nav a:hover { background: var(--dark); color: var(--bg); }
+.project { padding: 40px 0; border-bottom: 2px solid var(--dark); scroll-margin-top: 80px; }
+.project hr { border: 0; border-top: 1px solid rgba(33,46,33,.3); margin: 40px 0; }
+figure { margin: 24px 0; }
+figcaption { font-size: 15px; opacity: .8; margin-top: 8px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin: 24px 0; }
+.gallery img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+blockquote { margin: 24px 0; padding: 8px 24px; border-left: 4px solid var(--sage); font-style: italic; }
+blockquote cite { display: block; margin-top: 8px; font-style: normal; font-size: 15px; }
+.btn-row { display: inline-block; margin: 8px 12px 8px 0; }
+.btn { display: inline-block; padding: 12px 24px; background: var(--dark); color: var(--bg); text-decoration: none; border-radius: 4px; }
+.btn:hover { opacity: .85; }
+.video { position: relative; aspect-ratio: 16 / 9; margin: 24px 0; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
